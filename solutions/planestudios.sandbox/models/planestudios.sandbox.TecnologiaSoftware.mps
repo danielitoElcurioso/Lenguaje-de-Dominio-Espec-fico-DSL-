@@ -33,14 +33,11 @@
       <property role="TrG5h" value="PRG1" />
       <property role="1Q9EN3" value="Programación I" />
       <property role="1Q9EN0" value="4" />
-      <node concept="1Q9ENG" id="3Kjqe9aeSo5" role="1Q9EN8" />
     </node>
     <node concept="1Q9ENJ" id="3Kjqe9aeSo6" role="1Q9ENa">
       <property role="TrG5h" value="MAT1" />
       <property role="1Q9EN3" value="Matematicas Basicas" />
       <property role="1Q9EN0" value="3" />
-      <node concept="1Q9ENG" id="3Kjqe9aeSo7" role="1Q9EN8" />
-      <node concept="1Q9ENG" id="3Kjqe9aeSo8" role="1Q9EN8" />
     </node>
     <node concept="1Q9ENJ" id="3Kjqe9aeSoa" role="1Q9ENa">
       <property role="TrG5h" value="PRG2" />

@@ -1,0 +1,26 @@
+{
+  "plan": "Tecnologia de Software",
+  "creditosTotales": 18,
+  "creditosGrado": 18,
+  "maxCreditosSemestre": 12,
+  "consistente": true,
+  "diagnosticos": [],
+  "ordenTopologico": ["BD1", "ING1", "MAT1", "PRG1", "PRG2"],
+  "semestresMinimos": 1,
+  "rutaCritica": ["BD1"],
+  "prerrequisitosTransitivos": {
+    "PRG1": [],
+    "MAT1": [],
+    "PRG2": [],
+    "BD1": [],
+    "ING1": []
+  },
+  "simulacion": {
+    "completo": true,
+    "semestres": [
+      {"numero": 1, "creditos": 12, "materias": ["ING1", "PRG1", "PRG2"]},
+      {"numero": 2, "creditos": 6, "materias": ["BD1", "MAT1"]}
+    ],
+    "sinCursar": []
+  }
+}

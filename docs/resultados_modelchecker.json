@@ -1,0 +1,43 @@
+{
+  "runtime": "JetBrains MPS 2026.2",
+  "checkers": [
+    "TypesystemChecker",
+    "NonTypesystemChecker",
+    "ConstraintsChecker",
+    "RefScopeChecker",
+    "TargetConceptChecker2",
+    "StructureChecker",
+    "SuppressErrorsChecker"
+  ],
+  "language_aspects": [
+    "planestudios.behavior",
+    "planestudios.constraints",
+    "planestudios.editor",
+    "planestudios.structure",
+    "planestudios.textGen",
+    "planestudios.typesystem"
+  ],
+  "test_models": [
+    "planestudios.tests.semantica@tests",
+    "planestudios.tests@tests"
+  ],
+  "before": {
+    "typesystem_errors": 4,
+    "test_fixture_errors": 2,
+    "warnings": 0,
+    "infos": 40
+  },
+  "after": {
+    "language_errors": 0,
+    "test_fixture_errors": 0,
+    "warnings": 0,
+    "infos": 44
+  },
+  "source_hashes": {
+    "languages/planestudios/models/planestudios.typesystem.mps": "d4ff92d90f9ae7f18a1f11a7db1c0666fd1dbaa1678ce2faa006431221fca90a",
+    "solutions/planestudios.tests/models/planestudios.tests.semantica@tests.mps": "382785fe1a3d59fb6b77bdc1faf1ec0664f5f498e33464568c13cfa71e0fd7fa"
+  },
+  "native_checker_zero_error_assertion_passed": true,
+  "date": "2026-11-28",
+  "scope_note": "Incluye los seis aspectos del lenguaje y los dos modelos de pruebas. Los ejemplos inválidos de la Sandbox conservan sus diagnósticos intencionales."
+}

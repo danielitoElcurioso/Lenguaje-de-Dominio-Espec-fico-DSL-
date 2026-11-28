@@ -15,3 +15,7 @@ out/
 .idea/workspace.xml
 .DS_Store
 Thumbs.db
+
+# Código de pruebas generado por MPS
+test_gen/
+test_gen.caches/

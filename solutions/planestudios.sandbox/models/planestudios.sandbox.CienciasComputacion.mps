@@ -30,11 +30,13 @@
     <property role="1Q9ENO" value="10" />
     <property role="1Q9ENT" value="40" />
     <node concept="1Q9ENJ" id="3Kjqe9aeSoe" role="1Q9ENa">
-      <property role="TrG5h" value="MAT1" />
+      <property role="TrG5h" value="CAL1" />
       <property role="1Q9EN3" value="Calculo I" />
       <property role="1Q9EN0" value="4" />
       <node concept="1Q9ENG" id="3Kjqe9aeSof" role="1Q9EN8" />
       <node concept="1Q9ENG" id="3Kjqe9aeSog" role="1Q9EN8" />
+      <node concept="1Q9ENG" id="5fbNEuiX_zD" role="1Q9EN8" />
+      <node concept="1Q9ENG" id="5fbNEuiX_zE" role="1Q9EN8" />
     </node>
     <node concept="1Q9ENJ" id="3Kjqe9aeSoh" role="1Q9ENa">
       <property role="TrG5h" value="ALG" />
@@ -42,12 +44,12 @@
       <property role="1Q9EN0" value="3" />
     </node>
     <node concept="1Q9ENJ" id="3Kjqe9aeSoi" role="1Q9ENa">
-      <property role="TrG5h" value="PRG1" />
-      <property role="1Q9EN3" value="Programación I" />
+      <property role="TrG5h" value="ICO" />
+      <property role="1Q9EN3" value="Introduccion a la Computación" />
       <property role="1Q9EN0" value="4" />
     </node>
     <node concept="1Q9ENJ" id="3Kjqe9aeSoj" role="1Q9ENa">
-      <property role="TrG5h" value="MAT2" />
+      <property role="TrG5h" value="CAL2" />
       <property role="1Q9EN3" value="Calculo II" />
       <property role="1Q9EN0" value="4" />
     </node>
@@ -57,8 +59,8 @@
       <property role="1Q9EN0" value="3" />
     </node>
     <node concept="1Q9ENJ" id="3Kjqe9aeSol" role="1Q9ENa">
-      <property role="TrG5h" value="EDD" />
-      <property role="1Q9EN3" value="Estructuras de Datos" />
+      <property role="TrG5h" value="ESF" />
+      <property role="1Q9EN3" value="Estructuras Fundamentales" />
       <property role="1Q9EN0" value="4" />
     </node>
     <node concept="1Q9ENJ" id="3Kjqe9aeSom" role="1Q9ENa">
@@ -82,14 +84,24 @@
       <property role="1Q9EN0" value="3" />
     </node>
     <node concept="1Q9ENJ" id="3Kjqe9aeSoq" role="1Q9ENa">
-      <property role="TrG5h" value="TC" />
-      <property role="1Q9EN3" value="Teoria de la Computación" />
+      <property role="TrG5h" value="LFA" />
+      <property role="1Q9EN3" value="Lenguajes Formales y Automatas" />
       <property role="1Q9EN0" value="4" />
     </node>
     <node concept="1Q9ENJ" id="3Kjqe9aeSor" role="1Q9ENa">
       <property role="TrG5h" value="IA" />
       <property role="1Q9EN3" value="Inteligencia Artificial" />
       <property role="1Q9EN0" value="4" />
+    </node>
+    <node concept="1Q9ENJ" id="5fbNEuiX_zF" role="1Q9ENa">
+      <property role="TrG5h" value="CMP" />
+      <property role="1Q9EN3" value="Compiladores" />
+      <property role="1Q9EN0" value="4" />
+    </node>
+    <node concept="1Q9ENJ" id="5fbNEuiX_zG" role="1Q9ENa">
+      <property role="TrG5h" value="SEG" />
+      <property role="1Q9EN3" value="Seguridad Informatica" />
+      <property role="1Q9EN0" value="3" />
     </node>
   </node>
 </model>

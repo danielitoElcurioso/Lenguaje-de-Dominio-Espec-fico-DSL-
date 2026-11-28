@@ -30,32 +30,52 @@
     <property role="1Q9ENO" value="12" />
     <property role="1Q9ENT" value="18" />
     <node concept="1Q9ENJ" id="3Kjqe9aeSo4" role="1Q9ENa">
-      <property role="TrG5h" value="PRG1" />
-      <property role="1Q9EN3" value="Programación I" />
+      <property role="TrG5h" value="FPR" />
+      <property role="1Q9EN3" value="Fundamentos de programación" />
       <property role="1Q9EN0" value="4" />
       <node concept="1Q9ENG" id="3Kjqe9aeSo5" role="1Q9EN8" />
+      <node concept="1Q9ENG" id="5fbNEuiX_zx" role="1Q9EN8" />
+      <node concept="1Q9ENG" id="5fbNEuiX_zy" role="1Q9EN8" />
+      <node concept="1Q9ENG" id="5fbNEuiX_zz" role="1Q9EN8" />
     </node>
     <node concept="1Q9ENJ" id="3Kjqe9aeSo6" role="1Q9ENa">
-      <property role="TrG5h" value="MAT1" />
+      <property role="TrG5h" value="MBA" />
       <property role="1Q9EN3" value="Matematicas Basicas" />
       <property role="1Q9EN0" value="3" />
       <node concept="1Q9ENG" id="3Kjqe9aeSo7" role="1Q9EN8" />
       <node concept="1Q9ENG" id="3Kjqe9aeSo8" role="1Q9EN8" />
     </node>
     <node concept="1Q9ENJ" id="3Kjqe9aeSoa" role="1Q9ENa">
-      <property role="TrG5h" value="PRG2" />
-      <property role="1Q9EN3" value="Programación II" />
+      <property role="TrG5h" value="POO" />
+      <property role="1Q9EN3" value="Programacion Orientada a Objetos" />
       <property role="1Q9EN0" value="4" />
     </node>
     <node concept="1Q9ENJ" id="3Kjqe9aeSob" role="1Q9ENa">
-      <property role="TrG5h" value="BD1" />
+      <property role="TrG5h" value="BDA" />
       <property role="1Q9EN3" value="Bases de Datos" />
       <property role="1Q9EN0" value="3" />
     </node>
     <node concept="1Q9ENJ" id="3Kjqe9aeSoc" role="1Q9ENa">
-      <property role="TrG5h" value="ING1" />
+      <property role="TrG5h" value="ISW" />
       <property role="1Q9EN3" value="Ingenieria de Software" />
       <property role="1Q9EN0" value="4" />
+      <node concept="1Q9ENG" id="5fbNEuiX_z$" role="1Q9EN8" />
+      <node concept="1Q9ENG" id="5fbNEuiX_z_" role="1Q9EN8" />
+    </node>
+    <node concept="1Q9ENJ" id="5fbNEuiX_zA" role="1Q9ENa">
+      <property role="TrG5h" value="WEB" />
+      <property role="1Q9EN3" value="Desarrollo WEB" />
+      <property role="1Q9EN0" value="3" />
+    </node>
+    <node concept="1Q9ENJ" id="5fbNEuiX_zB" role="1Q9ENa">
+      <property role="TrG5h" value="MOV" />
+      <property role="1Q9EN3" value="Desarrollo Movil" />
+      <property role="1Q9EN0" value="3" />
+    </node>
+    <node concept="1Q9ENJ" id="5fbNEuiX_zC" role="1Q9ENa">
+      <property role="TrG5h" value="PRU" />
+      <property role="1Q9EN3" value="Pruevas de Software" />
+      <property role="1Q9EN0" value="3" />
     </node>
   </node>
 </model>

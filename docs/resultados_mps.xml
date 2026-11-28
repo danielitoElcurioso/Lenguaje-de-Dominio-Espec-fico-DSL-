@@ -1,0 +1,63 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="JUnit Jupiter" tests="30" skipped="0" failures="0" errors="0" time="21.172">
+  <testcase name="test_referencia_ausente_cardinalidad6000000000000010124()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.007">
+</testcase>
+  <testcase name="test_segundo_codigo_duplicado_SEM086000000000000010042()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.007">
+</testcase>
+  <testcase name="test_creditos_negativos_SEM076000000000000010032()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.013">
+</testcase>
+  <testcase name="test_referencia_ausente_SEM096000000000000010097()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.007">
+</testcase>
+  <testcase name="test_referencia_otro_plan_mismo_codigo_SEM106000000000000010117()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.026">
+</testcase>
+  <testcase name="test_plan_valido_credito_minimo6000000000000010004()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.019">
+</testcase>
+  <testcase name="test_NodeErrorCheck4328918987950497857()" classname="planestudios.tests.PruebasRazonador_Test" time="0.024">
+</testcase>
+  <testcase name="test_creditos_cero_SEM076000000000000010025()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.005">
+</testcase>
+  <testcase name="test_NodeErrorCheck4328918987950497855()" classname="planestudios.tests.PruebasRazonador_Test" time="0.011">
+</testcase>
+  <testcase name="test_creditos_grado_cero_SEM036000000000000010084()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.005">
+</testcase>
+  <testcase name="test_segundo_prerrequisito_repetido_SEM116000000000000010109()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.006">
+</testcase>
+  <testcase name="test_NodeErrorCheck4328918987950497833()" classname="planestudios.tests.PruebasRazonador_Test" time="0.011">
+</testcase>
+  <testcase name="test_NodeErrorCheck4328918987950497839()" classname="planestudios.tests.PruebasRazonador_Test" time="0.012">
+</testcase>
+  <testcase name="test_codigo_vacio_SEM046000000000000010048()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.006">
+</testcase>
+  <testcase name="test_NodeErrorCheck4328918987950497836()" classname="planestudios.tests.PruebasRazonador_Test" time="0.012">
+</testcase>
+  <testcase name="test_tope_cero_SEM026000000000000010072()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.009">
+</testcase>
+  <testcase name="test_nombre_materia_vacio_SEM066000000000000010060()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.015">
+</testcase>
+  <testcase name="test_creditos_grado_negativos_SEM036000000000000010090()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.679">
+</testcase>
+  <testcase name="test_tope_negativo_SEM026000000000000010078()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.006">
+</testcase>
+  <testcase name="test_ScopeOf_RefPrerrequisito_materia_6000000000000010015()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.006">
+</testcase>
+  <testcase name="test_NodeWarningCheck4328918987950497818()" classname="planestudios.tests.PruebasRazonador_Test" time="0.009">
+</testcase>
+  <testcase name="test_primer_prerrequisito_repetido_SEM116000000000000010106()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.012">
+</testcase>
+  <testcase name="test_mismo_codigo_permitido_en_otro_plan6000000000000010009()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.01">
+</testcase>
+  <testcase name="test_referencia_otro_plan_fuera_de_alcance6000000000000010122()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.006">
+</testcase>
+  <testcase name="test_codigo_con_espacios_SEM056000000000000010054()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.014">
+</testcase>
+  <testcase name="test_NodeErrorCheck4328918987950497842()" classname="planestudios.tests.PruebasRazonador_Test" time="0.017">
+</testcase>
+  <testcase name="test_nombre_plan_vacio_SEM016000000000000010066()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.008">
+</testcase>
+  <testcase name="test_referencia_local_sin_errores6000000000000010016()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.008">
+</testcase>
+  <testcase name="test_NodeErrorCheck4328918987950497848()" classname="planestudios.tests.PruebasRazonador_Test" time="0.007">
+</testcase>
+  <testcase name="test_primer_codigo_duplicado_SEM086000000000000010039()" classname="planestudios.tests.semantica.PruebasSemanticaEstatica_Test" time="0.007">
+</testcase>
+</testsuite>

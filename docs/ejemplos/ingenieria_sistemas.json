@@ -1,0 +1,34 @@
+{
+  "plan": "Ingenieria de Sistemas",
+  "creditosTotales": 32,
+  "creditosGrado": 30,
+  "maxCreditosSemestre": 12,
+  "consistente": true,
+  "diagnosticos": [
+    {"severidad": "ADVERTENCIA", "tipo": "PRERREQUISITO_REDUNDANTE", "materia": "TC", "mensaje": "DIS ya está implicado por EDD"}
+  ],
+  "ordenTopologico": ["LOG", "DIS", "MAT1", "MAT2", "PRG1", "PRG2", "EDD", "ALG", "TC"],
+  "semestresMinimos": 4,
+  "rutaCritica": ["LOG", "DIS", "EDD", "ALG"],
+  "prerrequisitosTransitivos": {
+    "MAT1": [],
+    "PRG1": [],
+    "LOG": [],
+    "MAT2": ["MAT1"],
+    "PRG2": ["PRG1"],
+    "DIS": ["LOG"],
+    "EDD": ["DIS", "LOG", "PRG1", "PRG2"],
+    "TC": ["DIS", "EDD", "LOG", "PRG1", "PRG2"],
+    "ALG": ["DIS", "EDD", "LOG", "MAT1", "MAT2", "PRG1", "PRG2"]
+  },
+  "simulacion": {
+    "completo": true,
+    "semestres": [
+      {"numero": 1, "creditos": 11, "materias": ["PRG1", "LOG", "MAT1"]},
+      {"numero": 2, "creditos": 11, "materias": ["PRG2", "DIS", "MAT2"]},
+      {"numero": 3, "creditos": 4, "materias": ["EDD"]},
+      {"numero": 4, "creditos": 6, "materias": ["ALG", "TC"]}
+    ],
+    "sinCursar": []
+  }
+}

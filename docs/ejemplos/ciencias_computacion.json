@@ -1,0 +1,37 @@
+{
+  "plan": "Ciencias de la Computación",
+  "creditosTotales": 44,
+  "creditosGrado": 40,
+  "maxCreditosSemestre": 10,
+  "consistente": true,
+  "diagnosticos": [],
+  "ordenTopologico": ["ALG", "ALGO", "EDD", "IA", "MAT1", "MAT2", "MD", "PRG1", "PROB", "RED", "SO", "TC"],
+  "semestresMinimos": 1,
+  "rutaCritica": ["ALG"],
+  "prerrequisitosTransitivos": {
+    "MAT1": [],
+    "ALG": [],
+    "PRG1": [],
+    "MAT2": [],
+    "MD": [],
+    "EDD": [],
+    "PROB": [],
+    "SO": [],
+    "ALGO": [],
+    "RED": [],
+    "TC": [],
+    "IA": []
+  },
+  "simulacion": {
+    "completo": true,
+    "semestres": [
+      {"numero": 1, "creditos": 8, "materias": ["ALGO", "EDD"]},
+      {"numero": 2, "creditos": 8, "materias": ["IA", "MAT1"]},
+      {"numero": 3, "creditos": 8, "materias": ["MAT2", "PRG1"]},
+      {"numero": 4, "creditos": 8, "materias": ["SO", "TC"]},
+      {"numero": 5, "creditos": 9, "materias": ["ALG", "MD", "PROB"]},
+      {"numero": 6, "creditos": 3, "materias": ["RED"]}
+    ],
+    "sinCursar": []
+  }
+}

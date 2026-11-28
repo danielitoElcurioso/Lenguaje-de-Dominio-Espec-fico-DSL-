@@ -33,8 +33,6 @@
       <property role="TrG5h" value="MAT1" />
       <property role="1Q9EN3" value="Calculo I" />
       <property role="1Q9EN0" value="4" />
-      <node concept="1Q9ENG" id="3Kjqe9aeSof" role="1Q9EN8" />
-      <node concept="1Q9ENG" id="3Kjqe9aeSog" role="1Q9EN8" />
     </node>
     <node concept="1Q9ENJ" id="3Kjqe9aeSoh" role="1Q9ENa">
       <property role="TrG5h" value="ALG" />

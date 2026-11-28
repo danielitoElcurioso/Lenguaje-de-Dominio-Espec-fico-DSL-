@@ -12,15 +12,19 @@ java -cp out razonador.Ejemplos        # imprime el reporte JSON de dos planes
 
 ## Qué hace
 
+V = materias, E = relaciones de prerrequisito, S = semestres simulados (S ≤ V). Los sucesores de
+cada materia se guardan en una lista de adyacencia que se construye una sola vez (O(V+E)); el log V
+de Kahn viene del `TreeSet` que hace el orden determinista.
+
 | Parte | Qué detecta o deduce | Algoritmo | Teoría | Complejidad |
 |---|---|---|---|---|
 | Verificador | Ciclos de prerrequisitos (incluye auto-prerrequisito) | Tarjan (componentes fuertemente conexas) | Grafo dirigido; un plan válido es un DAG = orden parcial estricto | O(V+E) |
-| Verificador | Materias inalcanzables (dependen de un ciclo) | Kahn: lo que no entra al orden topológico | Alcanzabilidad en grafos | O(V+E) |
+| Verificador | Materias inalcanzables (dependen de un ciclo) | Kahn: lo que no entra al orden topológico | Alcanzabilidad en grafos | O(V log V + E) |
 | Verificador | Prerrequisito inexistente, materia que excede el tope de créditos, créditos insuficientes para el grado | Recorrido simple | Restricciones del dominio | O(V+E) |
 | Inferencia | Prerrequisitos transitivos de cada materia | BFS desde cada nodo | Cierre transitivo | O(V·(V+E)) |
-| Inferencia | Prerrequisitos redundantes | Comparar contra el cierre transitivo | Reducción transitiva | O(V·E) aprox. |
-| Inferencia | Semestres mínimos sin tope y ruta crítica | Camino más largo en un DAG | Orden topológico, programación dinámica | O(V+E) |
-| Simulador | Semestre a semestre con tope de créditos | Voraz por ruta crítica | Sistema de transición: estado = materias aprobadas; transición = semestre | O(S·V log V) |
+| Inferencia | Prerrequisitos redundantes | Comparar contra el cierre transitivo (calculado una vez) | Reducción transitiva | O(V·(V+E)) |
+| Inferencia | Semestres mínimos sin tope y ruta crítica | Camino más largo en un DAG | Orden topológico, programación dinámica | O(V log V + E) |
+| Simulador | Semestre a semestre con tope de créditos | Voraz por ruta crítica | Sistema de transición: estado = materias aprobadas; transición = semestre | O(S·(V log V + E)) |
 
 Para el análisis crítico del video: repartir las materias en semestres con tope de créditos y el
 mínimo de semestres es NP-difícil (scheduling con precedencias), así que el simulador usa una

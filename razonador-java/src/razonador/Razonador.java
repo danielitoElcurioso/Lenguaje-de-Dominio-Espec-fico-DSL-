@@ -21,10 +21,14 @@ import java.util.TreeSet;
  *  - Un plan es consistente sii el grafo es un DAG, es decir, la relación
  *    "debe cursarse antes de" es un orden parcial estricto (irreflexivo, transitivo,
  *    asimétrico). Un ciclo rompe la asimetría y hace las materias imposibles de cursar.
+ *  - V = materias, E = relaciones de prerrequisito. Los sucesores se guardan en una
+ *    lista de adyacencia construida una sola vez en el constructor: O(V+E).
  *  - Verificador de consistencia: Tarjan (componentes fuertemente conexas) O(V+E)
- *    y Kahn (orden topológico) O(V+E).
+ *    y Kahn (orden topológico) O(V log V + E); el log V viene del TreeSet que hace
+ *    el orden determinista (alfabético). Con una cola simple sería O(V+E).
  *  - Motor de inferencia: cierre transitivo (BFS desde cada nodo, O(V·(V+E))),
- *    prerrequisitos redundantes (reducción transitiva), niveles y ruta crítica.
+ *    prerrequisitos redundantes (reutiliza el cierre: O(V·(V+E))), niveles y
+ *    ruta crítica (camino más largo en un DAG: O(V log V + E)).
  *  - Simulador operacional: sistema de transición donde el estado es el conjunto
  *    de materias aprobadas y cada transición es un semestre con tope de créditos.
  *    El óptimo exacto con tope de créditos es NP-difícil (scheduling con precedencias),
@@ -82,9 +86,27 @@ public class Razonador {
     }
 
     private final PlanEstudios plan;
+    /** Lista de adyacencia de sucesores (p -> materias que exigen p), construida una sola vez: O(V+E). */
+    private final Map<String, List<String>> sucesores = new HashMap<String, List<String>>();
 
     public Razonador(PlanEstudios plan) {
         this.plan = plan;
+        for (String v : plan.materias.keySet()) {
+            sucesores.put(v, new ArrayList<String>());
+        }
+        for (Materia m : plan.materias.values()) {
+            for (String p : new LinkedHashSet<String>(m.prerrequisitos)) { // sin repetidos, O(grado)
+                List<String> lista = sucesores.get(p);
+                if (lista != null) {
+                    lista.add(m.codigo);
+                }
+            }
+        }
+    }
+
+    private List<String> sucesores(String v) {
+        List<String> lista = sucesores.get(v);
+        return lista == null ? new ArrayList<String>() : lista;
     }
 
     // ------------------------------------------------------------------ 1. verificación
@@ -142,7 +164,7 @@ public class Razonador {
         st.pila.push(v);
         st.enPila.add(v);
 
-        for (String w : plan.sucesores(v)) {
+        for (String w : sucesores(v)) {
             if (!st.indice.containsKey(w)) {
                 tarjan(w, st);
                 st.bajo.put(v, Math.min(st.bajo.get(v), st.bajo.get(w)));
@@ -171,7 +193,7 @@ public class Razonador {
         Map<String, Integer> gradoEntrada = new HashMap<String, Integer>();
         for (Materia m : plan.materias.values()) {
             int g = 0;
-            for (String p : m.prerrequisitos) {
+            for (String p : new LinkedHashSet<String>(m.prerrequisitos)) {
                 if (plan.materias.containsKey(p)) {
                     g++;
                 }
@@ -188,7 +210,7 @@ public class Razonador {
         while (!listos.isEmpty()) {
             String v = listos.pollFirst();
             orden.add(v);
-            for (String w : plan.sucesores(v)) {
+            for (String w : sucesores(v)) {
                 int g = gradoEntrada.get(w) - 1;
                 gradoEntrada.put(w, g);
                 if (g == 0) {
@@ -281,13 +303,14 @@ public class Razonador {
     public List<String[]> prerrequisitosRedundantes() {
         List<String[]> res = new ArrayList<String[]>();
         Set<String> bloqueadas = materiasBloqueadas(); // en un ciclo todo "implica" todo: no se reporta
+        Map<String, Set<String>> cierre = cierreTransitivo(); // se calcula una sola vez: O(V·(V+E))
         for (Materia m : plan.materias.values()) {
             if (bloqueadas.contains(m.codigo)) {
                 continue;
             }
             for (String p : m.prerrequisitos) {
                 for (String q : m.prerrequisitos) {
-                    if (!q.equals(p) && ancestros(q).contains(p)) {
+                    if (!q.equals(p) && cierre.containsKey(q) && cierre.get(q).contains(p)) {
                         res.add(new String[]{m.codigo, p, q});
                         break;
                     }
@@ -332,7 +355,7 @@ public class Razonador {
         for (int i = orden.size() - 1; i >= 0; i--) {
             String v = orden.get(i);
             int max = 0;
-            for (String s : plan.sucesores(v)) {
+            for (String s : sucesores(v)) {
                 Integer hs = altura.get(s);
                 if (hs != null && hs > max) {
                     max = hs;
@@ -356,7 +379,7 @@ public class Razonador {
         while (actual != null) {
             ruta.add(actual);
             String siguiente = null;
-            for (String s : new TreeSet<String>(plan.sucesores(actual))) {
+            for (String s : new TreeSet<String>(sucesores(actual))) {
                 if (altura.containsKey(s)
                         && altura.get(s) == altura.get(actual) - 1
                         && siguiente == null) {

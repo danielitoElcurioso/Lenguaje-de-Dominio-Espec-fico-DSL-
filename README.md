@@ -48,14 +48,25 @@ una fila por materia; la primera columna es la materia y las siguientes, sus pre
 El plan se modela como un grafo dirigido (prerrequisito → materia). Un plan es consistente sii ese
 grafo es un DAG, es decir, "debe verse antes de" es un orden parcial estricto.
 
+V = número de materias, E = número de relaciones de prerrequisito, S = número de semestres simulados (S ≤ V).
+
 | Función | Algoritmo | Complejidad |
 |---|---|---|
+| Lista de adyacencia de sucesores | se construye una vez al crear el razonador | O(V+E) |
 | Ciclos de prerrequisitos | Tarjan (componentes fuertemente conexas) | O(V+E) |
-| Materias inalcanzables | Kahn (lo que no entra al orden topológico) | O(V+E) |
+| Materias inalcanzables | Kahn (lo que no entra al orden topológico) | O(V log V + E) |
 | Prerrequisitos transitivos | BFS desde cada materia (cierre transitivo) | O(V·(V+E)) |
-| Prerrequisitos redundantes | Reducción transitiva | O(V·E) aprox. |
-| Semestres mínimos y ruta crítica | Camino más largo en un DAG | O(V+E) |
-| Simulación semestre a semestre | Sistema de transición con heurística voraz por ruta crítica | O(S·V log V) |
+| Prerrequisitos redundantes | Reducción transitiva, reutilizando el cierre | O(V·(V+E)) |
+| Semestres mínimos y ruta crítica | Camino más largo en un DAG (sobre el orden de Kahn) | O(V log V + E) |
+| Simulación semestre a semestre | Sistema de transición con heurística voraz por ruta crítica | O(S·(V log V + E)) |
+
+La verificación completa que corre en el editor queda en O(V·(V+E)), dominada por el cierre
+transitivo. El log V de Kahn viene de usar un `TreeSet` para que el orden sea determinista
+(alfabético); con una cola simple sería O(V+E).
+
+**Limitación conocida:** Tarjan está implementado de forma recursiva, así que una cadena de
+prerrequisitos de varios miles de materias desborda la pila de Java (medido: ~5 000). Un plan real
+tiene del orden de 50 a 100 materias, así que no afecta, pero una versión iterativa lo evitaría.
 
 Con tope de créditos, el reparto óptimo es NP-difícil (scheduling con precedencias); por eso el
 simulador usa una heurística. Detalle completo en [`razonador-java/README.md`](razonador-java/README.md).

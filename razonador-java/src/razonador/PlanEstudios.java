@@ -16,6 +16,8 @@ public class PlanEstudios {
     public final int maxCreditosSemestre;
     public final int creditosGrado;
     public final Map<String, Materia> materias = new LinkedHashMap<String, Materia>();
+    /** Plan sugerido (concepto Semestre en MPS): número de semestre -> códigos de materias. */
+    public final Map<Integer, List<String>> semestresSugeridos = new java.util.TreeMap<Integer, List<String>>();
 
     public PlanEstudios(String nombre, int maxCreditosSemestre, int creditosGrado) {
         this.nombre = nombre;
@@ -25,6 +27,16 @@ public class PlanEstudios {
 
     public PlanEstudios agregar(Materia m) {
         materias.put(m.codigo, m);
+        return this;
+    }
+
+    public PlanEstudios sugerir(int semestre, String codigo) {
+        List<String> lista = semestresSugeridos.get(semestre);
+        if (lista == null) {
+            lista = new ArrayList<String>();
+            semestresSugeridos.put(semestre, lista);
+        }
+        lista.add(codigo);
         return this;
     }
 

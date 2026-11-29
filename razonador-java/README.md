@@ -6,7 +6,7 @@ Algoritmo del razonador probado en Java puro, antes de integrarlo en JetBrains M
 
 ```bash
 javac -encoding UTF-8 -d out src/razonador/*.java test/razonador/*.java
-java -cp out razonador.RazonadorTest   # 40 pruebas
+java -cp out razonador.RazonadorTest   # 62 pruebas
 java -cp out razonador.Ejemplos        # imprime el reporte JSON de dos planes
 ```
 
@@ -25,6 +25,9 @@ de Kahn viene del `TreeSet` que hace el orden determinista.
 | Inferencia | Prerrequisitos redundantes | Comparar contra el cierre transitivo (calculado una vez) | Reducción transitiva | O(V·(V+E)) |
 | Inferencia | Semestres mínimos sin tope y ruta crítica | Camino más largo en un DAG | Orden topológico, programación dinámica | O(V log V + E) |
 | Simulador | Semestre a semestre con tope de créditos | Voraz por ruta crítica | Sistema de transición: estado = materias aprobadas; transición = semestre | O(S·(V log V + E)) |
+| Verificador | Obligatoria que depende (transitivamente) de una electiva | Comparar contra el cierre transitivo | Alcanzabilidad | O(V·(V+E)) |
+| Verificador | Correquisitos propios o inexistentes | Recorrido | Restricciones del dominio | O(V+E) |
+| Verificador | Plan sugerido: prerrequisito en semestre anterior, correquisito en el mismo o anterior, tope por semestre, materia repetida | Tabla materia → semestre | Orden parcial / restricciones de capacidad | O(V+E) |
 
 Para el análisis crítico del video: repartir las materias en semestres con tope de créditos y el
 mínimo de semestres es NP-difícil (scheduling con precedencias), así que el simulador usa una
@@ -40,8 +43,9 @@ heurística. Sin tope, el número de niveles del DAG sí es la respuesta exacta.
 
 ## Integración con MPS
 
-- `VerificadorMPS.java` es el puente: recibe el plan con tipos simples (String, int) y devuelve
-  los mensajes de cada materia como `String[]`.
+- `VerificadorMPS.java` es el puente: recibe el plan con tipos simples (String, int) —materias,
+  prerrequisitos, electivas, correquisitos y semestres sugeridos— y devuelve los mensajes de cada
+  materia, de cada semestre y del plan como `String[]`.
 - Las clases se empaquetan en `solutions/planestudios.razonador/lib/razonador.jar`. Esa solución
   expone el jar a MPS como *stubs* de Java, y el lenguaje `planestudios` depende de ella.
 - La regla `check_PlanEstudios_razonador` (Typesystem, *checking rule*) arma un `VerificadorMPS`

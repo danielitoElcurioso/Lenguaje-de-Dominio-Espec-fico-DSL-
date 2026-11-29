@@ -140,3 +140,23 @@ La auditoría también encontró puntos que no se modificaron en los algoritmos:
   inferencias numéricas concretas fortalecería la evidencia del razonador.
 
 La parte de Andrés se explica y fundamenta en [GUIA_ANDRES.md](GUIA_ANDRES.md).
+
+## Actualización 28-nov (integración final)
+
+Después de esta validación se integraron en una sola versión la rama de complejidades, la corrección
+del tope inválido y los conceptos nuevos de Daniel. Los puntos abiertos de esta auditoría quedaron
+así:
+
+| Punto | Estado |
+|---|---|
+| `sucesores()` recorría las materias (las cotas O(V+E) no se cumplían) | Corregido: lista de adyacencia construida una vez. |
+| `esConsistente()` solo miraba ciclos y referencias | Corregido: ahora es falso si hay cualquier error. |
+| Un error del plan podía caer en una materia con el mismo código que el nombre del plan | Corregido: los diagnósticos llevan ámbito (MATERIA, PLAN, SEMESTRE). |
+| Escape JSON | Corregido en `Reporte` (comillas, barra invertida y caracteres de control). |
+| Con tope 0 o negativo el razonador repetía el error sobre cada materia | Corregido: lo reporta solo SEM02. |
+| 3 conceptos propios | Ahora 9 conceptos y 2 interfaces, con herencia (`MateriaObligatoria`, `MateriaElectiva`). |
+| Planes de ejemplo sin prerrequisitos | Reemplazados: los tres planes válidos tienen prerrequisitos, áreas y plan sugerido. |
+
+Los números de la tabla de resultados de arriba corresponden a la validación anterior. Con la
+integración, la suite Java tiene 62 comprobaciones y `PruebasRazonador` 13 verificaciones; hay que
+volver a ejecutar **Rebuild Project** y **Run Tests** en MPS 2026.2 para confirmar los totales.

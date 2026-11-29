@@ -45,17 +45,29 @@ public class Razonador {
     public static final String ERROR = "ERROR";
     public static final String ADVERTENCIA = "ADVERTENCIA";
 
+    public static final String MATERIA = "MATERIA";
+    public static final String PLAN = "PLAN";
+    public static final String SEMESTRE = "SEMESTRE";
+
     public static class Diagnostico {
         public final String severidad;
         public final String tipo;
+        /** Código de la materia; para ámbito PLAN es el nombre del plan y para SEMESTRE el número. */
         public final String materia;
         public final String mensaje;
+        /** A qué elemento del modelo se refiere: MATERIA, PLAN o SEMESTRE. */
+        public final String ambito;
 
         public Diagnostico(String severidad, String tipo, String materia, String mensaje) {
+            this(severidad, tipo, materia, mensaje, MATERIA);
+        }
+
+        public Diagnostico(String severidad, String tipo, String materia, String mensaje, String ambito) {
             this.severidad = severidad;
             this.tipo = tipo;
             this.materia = materia;
             this.mensaje = mensaje;
+            this.ambito = ambito;
         }
 
         @Override
@@ -228,8 +240,14 @@ public class Razonador {
         return bloqueadas;
     }
 
+    /** El plan es consistente si el razonador no encuentra ningún error (las advertencias no cuentan). */
     public boolean esConsistente() {
-        return ciclos().isEmpty() && prerrequisitosInexistentes().isEmpty();
+        for (Diagnostico d : verificar()) {
+            if (d.severidad.equals(ERROR)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /** Todos los diagnósticos del plan (lo que en MPS se mostraría como errores/advertencias). */
@@ -259,11 +277,112 @@ public class Razonador {
         }
         if (plan.creditosTotales() < plan.creditosGrado) {
             res.add(new Diagnostico(ERROR, "CREDITOS_INSUFICIENTES", plan.nombre,
-                    "el plan suma " + plan.creditosTotales() + " créditos y el grado exige " + plan.creditosGrado));
+                    "el plan suma " + plan.creditosTotales() + " créditos y el grado exige " + plan.creditosGrado, PLAN));
         }
         for (String[] r : prerrequisitosRedundantes()) {
             res.add(new Diagnostico(ADVERTENCIA, "PRERREQUISITO_REDUNDANTE", r[0],
                     r[1] + " ya está implicado por " + r[2]));
+        }
+        res.addAll(obligatoriasQueDependenDeElectivas());
+        res.addAll(verificarCorrequisitos());
+        res.addAll(verificarPlanSugerido());
+        return res;
+    }
+
+    // ------------------------------------------------------------------ obligatorias, correquisitos y plan sugerido
+
+    /**
+     * Una materia obligatoria no puede depender (directa o transitivamente) de una electiva:
+     * un estudiante que no tome esa electiva nunca podría graduarse. Usa el cierre transitivo.
+     */
+    public List<Diagnostico> obligatoriasQueDependenDeElectivas() {
+        List<Diagnostico> res = new ArrayList<Diagnostico>();
+        Set<String> bloqueadas = materiasBloqueadas();
+        for (Materia m : plan.materias.values()) {
+            if (m.electiva || bloqueadas.contains(m.codigo)) {
+                continue;
+            }
+            for (String a : ancestros(m.codigo)) {
+                Materia previa = plan.get(a);
+                if (previa != null && previa.electiva) {
+                    res.add(new Diagnostico(ERROR, "OBLIGATORIA_DEPENDE_DE_ELECTIVA", m.codigo,
+                            "es obligatoria pero exige la electiva " + a + " (directa o indirectamente)"));
+                }
+            }
+        }
+        return res;
+    }
+
+    /** Correquisitos: que existan y que una materia no sea correquisito de sí misma. */
+    public List<Diagnostico> verificarCorrequisitos() {
+        List<Diagnostico> res = new ArrayList<Diagnostico>();
+        for (Materia m : plan.materias.values()) {
+            for (String c : m.correquisitos) {
+                if (c.equals(m.codigo)) {
+                    res.add(new Diagnostico(ERROR, "CORREQUISITO_PROPIO", m.codigo,
+                            "una materia no puede ser correquisito de sí misma"));
+                } else if (!plan.materias.containsKey(c)) {
+                    res.add(new Diagnostico(ERROR, "CORREQUISITO_INEXISTENTE", m.codigo,
+                            "el correquisito " + c + " no existe en el plan"));
+                }
+            }
+        }
+        return res;
+    }
+
+    /**
+     * Verifica el plan sugerido (semestres) contra el grafo:
+     *  - cada prerrequisito debe estar en un semestre ANTERIOR (orden estricto);
+     *  - cada correquisito debe estar en el MISMO semestre o en uno anterior;
+     *  - ningún semestre puede superar el tope de créditos;
+     *  - una materia no puede sugerirse en dos semestres.
+     * Complejidad O(V+E) con la tabla materia -> semestre.
+     */
+    public List<Diagnostico> verificarPlanSugerido() {
+        List<Diagnostico> res = new ArrayList<Diagnostico>();
+        Map<String, Integer> semestreDe = new HashMap<String, Integer>();
+        for (Map.Entry<Integer, List<String>> e : plan.semestresSugeridos.entrySet()) {
+            int creditos = 0;
+            for (String c : e.getValue()) {
+                Materia m = plan.get(c);
+                if (m == null) {
+                    continue;
+                }
+                if (semestreDe.containsKey(c)) {
+                    res.add(new Diagnostico(ERROR, "SUGERIDA_DOS_VECES", c,
+                            "está sugerida en los semestres " + semestreDe.get(c) + " y " + e.getKey()));
+                } else {
+                    semestreDe.put(c, e.getKey());
+                }
+                creditos += m.creditos;
+            }
+            if (plan.maxCreditosSemestre > 0 && creditos > plan.maxCreditosSemestre) {
+                res.add(new Diagnostico(ERROR, "SEMESTRE_EXCEDE_TOPE", String.valueOf(e.getKey()),
+                        "el semestre " + e.getKey() + " suma " + creditos + " créditos y el tope es "
+                                + plan.maxCreditosSemestre, SEMESTRE));
+            }
+        }
+        for (Materia m : plan.materias.values()) {
+            Integer sm = semestreDe.get(m.codigo);
+            if (sm == null) {
+                continue;
+            }
+            for (String p : new LinkedHashSet<String>(m.prerrequisitos)) {
+                Integer sp = semestreDe.get(p);
+                if (sp != null && sp >= sm) {
+                    res.add(new Diagnostico(ERROR, "SUGERIDA_ANTES_DE_PRERREQUISITO", m.codigo,
+                            "está sugerida en el semestre " + sm + " pero su prerrequisito " + p
+                                    + " está en el semestre " + sp));
+                }
+            }
+            for (String c : new LinkedHashSet<String>(m.correquisitos)) {
+                Integer sc = semestreDe.get(c);
+                if (sc != null && sc > sm) {
+                    res.add(new Diagnostico(ERROR, "CORREQUISITO_POSTERIOR", m.codigo,
+                            "está sugerida en el semestre " + sm + " pero su correquisito " + c
+                                    + " está en el semestre " + sc));
+                }
+            }
         }
         return res;
     }

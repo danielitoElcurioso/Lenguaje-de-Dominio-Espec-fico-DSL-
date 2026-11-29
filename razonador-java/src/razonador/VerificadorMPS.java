@@ -31,6 +31,40 @@ public class VerificadorMPS {
         diagnosticos = null;
     }
 
+    /** Marca la materia como electiva (MateriaElectiva en MPS); por defecto es obligatoria. */
+    public void marcarElectiva(String codigo) {
+        Materia m = plan.get(texto(codigo));
+        if (m != null) {
+            m.electiva = true;
+        }
+        diagnosticos = null;
+    }
+
+    public void correquisito(String materia, String correquisito) {
+        Materia m = plan.get(texto(materia));
+        if (m != null) {
+            m.correquisitos.add(texto(correquisito));
+        }
+        diagnosticos = null;
+    }
+
+    /** Plan sugerido: la materia se propone en ese semestre (concepto Semestre en MPS). */
+    public void sugerir(int semestre, String codigo) {
+        plan.sugerir(semestre, texto(codigo));
+        diagnosticos = null;
+    }
+
+    /** Errores de un semestre del plan sugerido (por ejemplo, que supere el tope). */
+    public String[] erroresSemestre(int numero) {
+        List<String> res = new ArrayList<String>();
+        for (Razonador.Diagnostico d : diagnosticos()) {
+            if (d.ambito.equals(Razonador.SEMESTRE) && d.materia.equals(String.valueOf(numero))) {
+                res.add(d.mensaje);
+            }
+        }
+        return res.toArray(new String[0]);
+    }
+
     /** Errores (ciclo, inalcanzable, tope, prerrequisito inexistente) de una materia. */
     public String[] errores(String codigoMateria) {
         return mensajes(texto(codigoMateria), Razonador.ERROR);
@@ -45,7 +79,7 @@ public class VerificadorMPS {
     public String[] erroresDelPlan() {
         List<String> res = new ArrayList<String>();
         for (Razonador.Diagnostico d : diagnosticos()) {
-            if (d.severidad.equals(Razonador.ERROR) && plan.get(d.materia) == null) {
+            if (d.severidad.equals(Razonador.ERROR) && d.ambito.equals(Razonador.PLAN)) {
                 res.add(d.mensaje);
             }
         }
@@ -60,7 +94,7 @@ public class VerificadorMPS {
     private String[] mensajes(String codigo, String severidad) {
         List<String> res = new ArrayList<String>();
         for (Razonador.Diagnostico d : diagnosticos()) {
-            if (d.severidad.equals(severidad) && d.materia.equals(codigo) && plan.get(codigo) != null) {
+            if (d.ambito.equals(Razonador.MATERIA) && d.severidad.equals(severidad) && d.materia.equals(codigo)) {
                 res.add(d.mensaje);
             }
         }

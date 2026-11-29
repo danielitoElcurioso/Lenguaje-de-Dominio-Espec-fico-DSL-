@@ -31,6 +31,12 @@ public class RazonadorTest {
         reporteJsonContieneDeducciones();
         verificadorMPSReportaPorMateria();
         topeInvalidoNoDuplicaError();
+        consistenteConsideraTodosLosErrores();
+        obligatoriaNoPuedeDependerDeElectiva();
+        correquisitosValidos();
+        planSugeridoRespetaPrerrequisitosYTope();
+        puenteSeparaErroresDePlanYMateria();
+        jsonEscapaYTraeNuevosCampos();
 
         System.out.println();
         System.out.println(ok + " pruebas OK, " + fallos.size() + " fallidas");
@@ -188,6 +194,90 @@ public class RazonadorTest {
             PlanEstudios p = new PlanEstudios("Tope invalido", tope, 3).agregar(new Materia("MAT1", "Calculo I", 3));
             check("tope " + tope + ": no se reporta EXCEDE_TOPE", !tiene(new Razonador(p).verificar(), "EXCEDE_TOPE", "MAT1"));
         }
+    }
+
+    static void consistenteConsideraTodosLosErrores() {
+        check("tope excedido => no consistente", !new Razonador(Ejemplos.conTopeExcedido()).esConsistente());
+        check("solo advertencias => consistente", new Razonador(Ejemplos.sistemasValido()).esConsistente());
+    }
+
+    static void obligatoriaNoPuedeDependerDeElectiva() {
+        PlanEstudios p = new PlanEstudios("OE", 12, 0)
+            .agregar(new Materia("A", "Base", 3))
+            .agregar(new Materia("E", "Electiva", 3, "A"))
+            .agregar(new Materia("X", "Intermedia", 3, "E"))
+            .agregar(new Materia("O", "Obligatoria", 3, "X"));
+        p.get("E").electiva = true;
+        p.get("X").electiva = true;
+        List<Razonador.Diagnostico> ds = new Razonador(p).verificar();
+        check("obligatoria O depende (transitivamente) de electivas", tiene(ds, "OBLIGATORIA_DEPENDE_DE_ELECTIVA", "O"));
+        check("electiva X puede depender de electiva E", !tiene(ds, "OBLIGATORIA_DEPENDE_DE_ELECTIVA", "X"));
+        check("obligatoria A sin electivas previas", !tiene(ds, "OBLIGATORIA_DEPENDE_DE_ELECTIVA", "A"));
+    }
+
+    static void correquisitosValidos() {
+        PlanEstudios p = new PlanEstudios("CO", 12, 0)
+            .agregar(new Materia("F1", "Fisica I", 3))
+            .agregar(new Materia("LF", "Laboratorio", 1));
+        p.get("LF").correquisitos.add("F1");
+        p.get("F1").correquisitos.add("F1");
+        p.get("F1").correquisitos.add("NO");
+        Razonador r = new Razonador(p);
+        List<Razonador.Diagnostico> ds = r.verificar();
+        check("correquisito propio", tiene(ds, "CORREQUISITO_PROPIO", "F1"));
+        check("correquisito inexistente", tiene(ds, "CORREQUISITO_INEXISTENTE", "F1"));
+        check("correquisitos no crean ciclos", r.ciclos().isEmpty());
+    }
+
+    static void planSugeridoRespetaPrerrequisitosYTope() {
+        PlanEstudios ok = Ejemplos.sistemasValido();
+        ok.sugerir(1, "PRG1").sugerir(1, "LOG").sugerir(1, "MAT1").sugerir(2, "PRG2").sugerir(2, "DIS")
+          .sugerir(2, "MAT2").sugerir(3, "EDD").sugerir(4, "ALG").sugerir(4, "TC");
+        check("plan sugerido correcto sin errores", new Razonador(ok).verificarPlanSugerido().isEmpty());
+
+        PlanEstudios mal = Ejemplos.sistemasValido();
+        mal.sugerir(1, "MAT1").sugerir(1, "MAT2").sugerir(1, "PRG1").sugerir(1, "LOG").sugerir(2, "DIS").sugerir(3, "DIS");
+        List<Razonador.Diagnostico> ds = new Razonador(mal).verificarPlanSugerido();
+        check("MAT2 sugerida junto a su prerrequisito", tiene(ds, "SUGERIDA_ANTES_DE_PRERREQUISITO", "MAT2"));
+        check("semestre 1 excede el tope (15 > 12)", tiene(ds, "SEMESTRE_EXCEDE_TOPE", "1"));
+        check("DIS sugerida dos veces", tiene(ds, "SUGERIDA_DOS_VECES", "DIS"));
+
+        PlanEstudios co = new PlanEstudios("CO", 12, 0)
+            .agregar(new Materia("F1", "Fisica I", 3)).agregar(new Materia("LF", "Laboratorio", 1));
+        co.get("LF").correquisitos.add("F1");
+        co.sugerir(1, "LF").sugerir(2, "F1");
+        check("correquisito sugerido después", tiene(new Razonador(co).verificarPlanSugerido(), "CORREQUISITO_POSTERIOR", "LF"));
+        co = new PlanEstudios("CO", 12, 0).agregar(new Materia("F1", "Fisica I", 3)).agregar(new Materia("LF", "Laboratorio", 1));
+        co.get("LF").correquisitos.add("F1");
+        co.sugerir(1, "LF").sugerir(1, "F1");
+        check("correquisito en el mismo semestre es válido", new Razonador(co).verificarPlanSugerido().isEmpty());
+    }
+
+    static void puenteSeparaErroresDePlanYMateria() {
+        VerificadorMPS v = new VerificadorMPS("MAT1", 12, 100);   // el plan se llama igual que una materia
+        v.materia("MAT1", "Calculo I", 3);
+        check("error del plan no cae en la materia homónima", v.errores("MAT1").length == 0);
+        check("error del plan se reporta en el plan", v.erroresDelPlan().length == 1);
+        v = new VerificadorMPS("P", 4, 0);
+        v.materia("A", "A", 3);
+        v.materia("B", "B", 3);
+        v.sugerir(1, "A");
+        v.sugerir(1, "B");
+        check("puente: error de semestre", v.erroresSemestre(1).length == 1 && v.erroresSemestre(2).length == 0);
+        v.marcarElectiva("A");
+        v.prerrequisito("B", "A");
+        check("puente: obligatoria que depende de electiva", v.errores("B").length >= 1);
+    }
+
+    static void jsonEscapaYTraeNuevosCampos() {
+        PlanEstudios p = Ejemplos.sistemasValido();
+        p.get("ALG").electiva = true;
+        p.sugerir(1, "MAT1");
+        String json = Reporte.json(new PlanEstudios("Plan \"con\" comillas\nnueva linea", 12, 0)
+                .agregar(new Materia("A", "Tab\taqui", 3)));
+        check("json escapa comillas y saltos", json.contains("\\\"con\\\"") && json.contains("comillas\\nnueva"));
+        String json2 = Reporte.json(p);
+        check("json trae electivas y plan sugerido", json2.contains("\"electivas\": [\"ALG\"]") && json2.contains("\"planSugerido\""));
     }
 
     // ------------------------------------------------------------------ utilidades

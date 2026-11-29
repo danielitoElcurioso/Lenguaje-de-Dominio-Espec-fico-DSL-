@@ -32,6 +32,19 @@ public class Reporte {
         }
         sb.append(ds.isEmpty() ? "],\n" : "\n  ],\n");
 
+        java.util.List<String> electivas = new java.util.ArrayList<String>();
+        for (Materia m : plan.materias.values()) {
+            if (m.electiva) electivas.add(m.codigo);
+        }
+        sb.append("  \"electivas\": ").append(lista(electivas)).append(",\n");
+        sb.append("  \"planSugerido\": {");
+        boolean primeroSem = true;
+        for (Map.Entry<Integer, java.util.List<String>> e : plan.semestresSugeridos.entrySet()) {
+            sb.append(primeroSem ? "\n" : ",\n");
+            primeroSem = false;
+            sb.append("    ").append(str(String.valueOf(e.getKey()))).append(": ").append(lista(e.getValue()));
+        }
+        sb.append(primeroSem ? "},\n" : "\n  },\n");
         sb.append("  \"ordenTopologico\": ").append(lista(r.ordenTopologico())).append(",\n");
         sb.append("  \"semestresMinimos\": ").append(r.semestresMinimos()).append(",\n");
         sb.append("  \"rutaCritica\": ").append(lista(r.rutaCritica())).append(",\n");
@@ -75,6 +88,14 @@ public class Reporte {
     }
 
     private static String str(String s) {
-        return "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"") + "\"";
+        StringBuilder r = new StringBuilder("\"");
+        for (char c : (s == null ? "" : s).toCharArray()) {
+            if (c == '"' || c == '\\') r.append('\\').append(c);
+            else if (c == '\n') r.append("\\n");
+            else if (c == '\t') r.append("\\t");
+            else if (c < 0x20) r.append(String.format("\\u%04x", (int) c));
+            else r.append(c);
+        }
+        return r.append('"').toString();
     }
 }

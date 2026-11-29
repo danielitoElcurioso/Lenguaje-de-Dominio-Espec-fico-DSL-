@@ -18,7 +18,7 @@ languages/planestudios/           el lenguaje: structure, editor, constraints, t
 solutions/planestudios.razonador/ el razonador empaquetado (lib/razonador.jar) para usarlo desde MPS
 solutions/planestudios.sandbox/   modelos de ejemplo: válidos (se generan) e inválidos (no se generan)
 solutions/planestudios.tests/     pruebas automáticas jetbrains.mps.lang.test
-razonador-java/                   código fuente del razonador y sus 40 pruebas (fuera de MPS)
+razonador-java/                   código fuente del razonador y sus 42 pruebas (fuera de MPS)
 ```
 
 ## Cómo trabajar

@@ -251,7 +251,8 @@ public class Razonador {
             }
         }
         for (Materia m : plan.materias.values()) {
-            if (m.creditos > plan.maxCreditosSemestre) {
+            // Un tope <= 0 ya lo reporta la regla SEM02 de MPS; aquí no se repite el error.
+            if (plan.maxCreditosSemestre > 0 && m.creditos > plan.maxCreditosSemestre) {
                 res.add(new Diagnostico(ERROR, "EXCEDE_TOPE", m.codigo,
                         m.creditos + " créditos > tope de " + plan.maxCreditosSemestre + " por semestre"));
             }

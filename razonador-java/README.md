@@ -6,7 +6,7 @@ Algoritmo del razonador probado en Java puro, antes de integrarlo en JetBrains M
 
 ```bash
 javac -encoding UTF-8 -d out src/razonador/*.java test/razonador/*.java
-java -cp out razonador.RazonadorTest   # 40 pruebas
+java -cp out razonador.RazonadorTest   # 42 pruebas
 java -cp out razonador.Ejemplos        # imprime el reporte JSON de dos planes
 ```
 

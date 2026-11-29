@@ -30,6 +30,7 @@ public class RazonadorTest {
         simulacionSeDetieneConCiclo();
         reporteJsonContieneDeducciones();
         verificadorMPSReportaPorMateria();
+        topeInvalidoNoDuplicaError();
 
         System.out.println();
         System.out.println(ok + " pruebas OK, " + fallos.size() + " fallidas");
@@ -180,6 +181,13 @@ public class RazonadorTest {
         check("puente: creditos insuficientes es error del plan", v.erroresDelPlan().length == 1);
         check("puente: no falla con nulls", v.errores(null) != null);
         check("puente: genera JSON", v.reporteJson().contains("\"consistente\": false"));
+    }
+
+    static void topeInvalidoNoDuplicaError() {
+        for (int tope : new int[]{0, -1}) {
+            PlanEstudios p = new PlanEstudios("Tope invalido", tope, 3).agregar(new Materia("MAT1", "Calculo I", 3));
+            check("tope " + tope + ": no se reporta EXCEDE_TOPE", !tiene(new Razonador(p).verificar(), "EXCEDE_TOPE", "MAT1"));
+        }
     }
 
     // ------------------------------------------------------------------ utilidades

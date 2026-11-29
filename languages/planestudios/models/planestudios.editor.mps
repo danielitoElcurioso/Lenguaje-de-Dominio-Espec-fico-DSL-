@@ -49,8 +49,6 @@
       </concept>
       <concept id="1140524381322" name="jetbrains.mps.lang.editor.structure.CellModel_ListWithRole" flags="ng" index="2czfm3">
         <child id="1140524464360" name="cellLayout" index="2czzBx" />
-        <child id="16410578721629643" name="emptyCellModel" index="2ruayu" />
-        <property id="16410578721444372" name="customizeEmptyCell" index="2ru_X1" />
         <property id="1140524450557" name="separatorText" index="2czwfO" />
       </concept>
       <concept id="1073390211982" name="jetbrains.mps.lang.editor.structure.CellModel_RefNodeList" flags="sg" stub="2794558372793454595" index="3F2HdR" />
@@ -557,24 +555,16 @@
         <property role="3F0ifm" value="áreas de formación:" />
       </node>
       <node concept="3F2HdR" id="7mZq0005" role="3EZMnx">
-        <property role="2ru_X1" value="true" />
         <ref role="1NtTu8" to="u6h8:5fbNEuiXv__" resolve="areas" />
         <node concept="2iRkQZ" id="7mZq0003" role="2czzBx" />
-        <node concept="3F0ifn" id="7mZq0004" role="2ruayu">
-          <property role="3F0ifm" value="(sin áreas)" />
-        </node>
       </node>
       <node concept="3F0ifn" id="7mZq0006" role="3EZMnx" />
       <node concept="3F0ifn" id="7mZq0007" role="3EZMnx">
         <property role="3F0ifm" value="plan sugerido por semestres:" />
       </node>
       <node concept="3F2HdR" id="7mZq000a" role="3EZMnx">
-        <property role="2ru_X1" value="true" />
         <ref role="1NtTu8" to="u6h8:5fbNEuiXv_D" resolve="semestre" />
         <node concept="2iRkQZ" id="7mZq0008" role="2czzBx" />
-        <node concept="3F0ifn" id="7mZq0009" role="2ruayu">
-          <property role="3F0ifm" value="(sin semestres)" />
-        </node>
       </node>
       <node concept="2iRkQZ" id="3Kjqe9aeE2D" role="2iSdaV" />
     </node>
@@ -605,12 +595,8 @@
       </node>
       <node concept="3F2HdR" id="7mZq000e" role="3EZMnx">
         <property role="2czwfO" value="," />
-        <property role="2ru_X1" value="true" />
         <ref role="1NtTu8" to="u6h8:5fbNEuiXv_x" resolve="corequisitos" />
         <node concept="2iRfu4" id="7mZq000c" role="2czzBx" />
-        <node concept="3F0ifn" id="7mZq000d" role="2ruayu">
-          <property role="3F0ifm" value="—" />
-        </node>
       </node>
       <node concept="2iRfu4" id="3Kjqe9aeE2M" role="2iSdaV" />
     </node>
@@ -656,12 +642,8 @@
       </node>
       <node concept="3F2HdR" id="7mZq000n" role="3EZMnx">
         <property role="2czwfO" value="," />
-        <property role="2ru_X1" value="true" />
         <ref role="1NtTu8" to="u6h8:5fbNEuiXv_x" resolve="corequisitos" />
         <node concept="2iRfu4" id="7mZq000o" role="2czzBx" />
-        <node concept="3F0ifn" id="7mZq000p" role="2ruayu">
-          <property role="3F0ifm" value="—" />
-        </node>
       </node>
       <node concept="2iRfu4" id="7mZq000q" role="2iSdaV" />
     </node>
@@ -695,12 +677,8 @@
       </node>
       <node concept="3F2HdR" id="7mZq000B" role="3EZMnx">
         <property role="2czwfO" value="," />
-        <property role="2ru_X1" value="true" />
         <ref role="1NtTu8" to="u6h8:5fbNEuiXv_x" resolve="corequisitos" />
         <node concept="2iRfu4" id="7mZq000C" role="2czzBx" />
-        <node concept="3F0ifn" id="7mZq000D" role="2ruayu">
-          <property role="3F0ifm" value="—" />
-        </node>
       </node>
       <node concept="2iRfu4" id="7mZq000E" role="2iSdaV" />
     </node>
@@ -722,12 +700,8 @@
       </node>
       <node concept="3F2HdR" id="7mZq000M" role="3EZMnx">
         <property role="2czwfO" value="," />
-        <property role="2ru_X1" value="true" />
         <ref role="1NtTu8" to="u6h8:5fbNEuiXv_i" resolve="materias" />
         <node concept="2iRfu4" id="7mZq000K" role="2czzBx" />
-        <node concept="3F0ifn" id="7mZq000L" role="2ruayu">
-          <property role="3F0ifm" value="(sin materias)" />
-        </node>
       </node>
       <node concept="2iRfu4" id="7mZq000O" role="2iSdaV" />
     </node>
@@ -749,12 +723,8 @@
       </node>
       <node concept="3F2HdR" id="7mZq000W" role="3EZMnx">
         <property role="2czwfO" value="," />
-        <property role="2ru_X1" value="true" />
         <ref role="1NtTu8" to="u6h8:5fbNEuiXv_r" resolve="materiasSugeridas" />
         <node concept="2iRfu4" id="7mZq000U" role="2czzBx" />
-        <node concept="3F0ifn" id="7mZq000V" role="2ruayu">
-          <property role="3F0ifm" value="(sin materias)" />
-        </node>
       </node>
       <node concept="2iRfu4" id="7mZq000Y" role="2iSdaV" />
     </node>
